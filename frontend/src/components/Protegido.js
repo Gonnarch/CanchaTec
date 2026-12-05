@@ -23,7 +23,7 @@ export default function Protegido({ rol, children }) {
         <div className="animate-pulse">
           <Logo claro={false} />
         </div>
-        <span className="text-sm text-slate-400">Cargando…</span>
+        <span className="text-sm text-stone-400">Cargando…</span>
       </div>
     );
   }

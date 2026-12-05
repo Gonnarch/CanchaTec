@@ -2,7 +2,7 @@
 export default function Strikes({ strikes = 0, oscuro = false }) {
   return (
     <div className="flex items-center gap-2" title={`${strikes} de 3 strikes`}>
-      <span className={`text-[11px] font-semibold uppercase tracking-wider ${oscuro ? 'text-white/50' : 'text-slate-400'}`}>
+      <span className={`text-[11px] font-semibold uppercase tracking-wider ${oscuro ? 'text-canvas/45' : 'text-stone-400'}`}>
         Strikes
       </span>
       <div className="flex gap-1">
@@ -13,10 +13,10 @@ export default function Strikes({ strikes = 0, oscuro = false }) {
               i < strikes
                 ? strikes >= 3
                   ? 'bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.6)]'
-                  : 'bg-amber-400'
+                  : 'bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.45)]'
                 : oscuro
-                  ? 'bg-white/15'
-                  : 'bg-slate-200'
+                  ? 'bg-white/[0.12]'
+                  : 'bg-line'
             }`}
           />
         ))}

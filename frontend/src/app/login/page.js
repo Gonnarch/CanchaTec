@@ -37,9 +37,9 @@ export default function LoginPage() {
       <Aviso>{error}</Aviso>
       <form onSubmit={onSubmit} className="space-y-5">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">Correo</label>
+          <label className="mb-1.5 block text-[13px] font-medium text-stone-600">Correo</label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
             <input
               className="input pl-10"
               type="email"
@@ -51,9 +51,9 @@ export default function LoginPage() {
           </div>
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">Contraseña</label>
+          <label className="mb-1.5 block text-[13px] font-medium text-stone-600">Contraseña</label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
             <input
               className="input pl-10"
               type="password"
@@ -69,7 +69,7 @@ export default function LoginPage() {
           {!enviando && <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />}
         </button>
       </form>
-      <p className="mt-8 text-center text-sm text-slate-500">
+      <p className="mt-8 text-center text-sm text-stone-500">
         ¿No tienes cuenta?{' '}
         <Link href="/registro" className="font-semibold text-pitch-700 underline-offset-4 hover:underline">
           Regístrate

@@ -39,7 +39,7 @@ export default function RegistroPage() {
 
   const Campo = ({ icon: Icon, children }) => (
     <div className="relative">
-      <Icon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <Icon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
       {children}
     </div>
   );
@@ -49,11 +49,11 @@ export default function RegistroPage() {
       <Aviso>{error}</Aviso>
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">Nombre completo</label>
+          <label className="mb-1.5 block text-[13px] font-medium text-stone-600">Nombre completo</label>
           {Campo({ icon: User, children: <input className="input pl-10" value={form.nombre} onChange={set('nombre')} required /> })}
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">Correo institucional</label>
+          <label className="mb-1.5 block text-[13px] font-medium text-stone-600">Correo institucional</label>
           {Campo({
             icon: Mail,
             children: (
@@ -69,13 +69,13 @@ export default function RegistroPage() {
           })}
         </div>
         <div>
-          <label className="mb-1.5 flex items-center justify-between text-sm font-medium text-slate-700">
-            Código de alumno <span className="text-xs font-normal text-slate-400">Opcional</span>
+          <label className="mb-1.5 flex items-center justify-between text-[13px] font-medium text-stone-600">
+            Código de alumno <span className="text-xs font-normal text-stone-400">Opcional</span>
           </label>
           {Campo({ icon: Hash, children: <input className="input pl-10" value={form.codigo} onChange={set('codigo')} /> })}
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">Contraseña</label>
+          <label className="mb-1.5 block text-[13px] font-medium text-stone-600">Contraseña</label>
           {Campo({
             icon: Lock,
             children: (
@@ -96,7 +96,7 @@ export default function RegistroPage() {
           {!enviando && <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />}
         </button>
       </form>
-      <p className="mt-8 text-center text-sm text-slate-500">
+      <p className="mt-8 text-center text-sm text-stone-500">
         ¿Ya tienes cuenta?{' '}
         <Link href="/login" className="font-semibold text-pitch-700 underline-offset-4 hover:underline">
           Inicia sesión
