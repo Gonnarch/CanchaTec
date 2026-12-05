@@ -40,6 +40,8 @@ function MisReservas() {
 
   useEffect(() => {
     cargar();
+    window.addEventListener('canchatec:datos', cargar);
+    return () => window.removeEventListener('canchatec:datos', cargar);
   }, [cargar]);
 
   const proximas = reservas.filter((r) => r.editable);

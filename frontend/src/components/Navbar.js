@@ -6,6 +6,7 @@ import { CalendarDays, LayoutDashboard, LogOut, Ticket } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import Strikes from './Strikes';
 import Logo from './Logo';
+import Notificaciones from './Notificaciones';
 
 export default function Navbar() {
   const { usuario, logout } = useAuth();
@@ -69,6 +70,7 @@ export default function Navbar() {
                 <Strikes strikes={usuario.strikes} oscuro />
               </div>
             )}
+            <Notificaciones />
             <div className="flex items-center gap-2.5">
               <span className="grid h-9 w-9 place-items-center rounded-full bg-volt-400 font-display text-[13px] font-semibold text-pitch-950 ring-2 ring-white/10 ring-offset-2 ring-offset-pitch-950">
                 {iniciales}

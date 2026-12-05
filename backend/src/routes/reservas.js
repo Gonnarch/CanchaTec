@@ -3,6 +3,7 @@ const { z } = require('zod');
 const db = require('../config/db');
 const { requireAuth, requireRol } = require('../middleware/auth');
 const { estadoUsuario } = require('../utils/bloqueo');
+const { notificar, fechaCorta } = require('../utils/notificar');
 const { validarTurno, turnoFuturo, turnoTerminado, ahoraLima } = require('../utils/tiempo');
 
 const fechaSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Fecha inválida (YYYY-MM-DD)');
@@ -129,6 +130,15 @@ router.delete('/:id', requireAuth, async (req, res) => {
     }
   }
   await db.query('DELETE FROM reservas WHERE id = ?', [actual.id]);
+  // Si el encargado anula la reserva de un alumno, se le avisa
+  if (esEncargado && actual.usuario_id !== req.user.id) {
+    const [[c]] = await db.query('SELECT nombre FROM canchas WHERE id = ?', [actual.cancha_id]);
+    await notificar(db, actual.usuario_id, {
+      tipo: 'reserva_anulada',
+      titulo: 'Tu reserva fue anulada',
+      mensaje: `El encargado anuló tu reserva en ${c?.nombre || 'la cancha'} (${fechaCorta(actual.fecha)}, ${actual.hora}:00 - ${actual.hora + 1}:00).`,
+    });
+  }
   res.status(204).end();
 });
 

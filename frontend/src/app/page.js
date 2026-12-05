@@ -46,6 +46,9 @@ function Grilla() {
 
   useEffect(() => {
     cargar();
+    // Recarga cuando llega un aviso que cambia canchas o reservas
+    window.addEventListener('canchatec:datos', cargar);
+    return () => window.removeEventListener('canchatec:datos', cargar);
   }, [cargar]);
 
   const miReservaDelDia = reservas.find((r) => r.mia);
@@ -265,7 +268,7 @@ function Grilla() {
         .filter((c) => c.estado !== 'disponible')
         .map((c) => (
           <Aviso key={c.id} tipo="warn">
-            <b>{c.nombre}</b> está en {c.estado}
+            <b>{c.nombre}</b> {c.estado === 'mantenimiento' ? 'está en mantenimiento' : 'está inhabilitada'}
             {c.aviso ? `: ${c.aviso}` : ''}. No se puede reservar por ahora.
           </Aviso>
         ))}

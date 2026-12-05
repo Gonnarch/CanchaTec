@@ -43,6 +43,8 @@ function Panel() {
 
   useEffect(() => {
     cargar();
+    window.addEventListener('canchatec:datos', cargar);
+    return () => window.removeEventListener('canchatec:datos', cargar);
   }, [cargar]);
 
   async function hacer(fn, ok) {
