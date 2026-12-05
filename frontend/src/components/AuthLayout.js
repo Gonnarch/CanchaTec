@@ -1,32 +1,13 @@
 import Logo from './Logo';
+import FondoCancha from './FondoCancha';
 
 export default function AuthLayout({ titulo, subtitulo, children }) {
   return (
     <div className="grid flex-1 lg:grid-cols-[1.1fr_1fr]">
       {/* Panel de marca */}
       <aside className="relative hidden overflow-hidden bg-pitch-950 p-14 text-canvas lg:flex lg:flex-col lg:justify-between">
-        <div className="pitch-lines absolute inset-0" />
-        <div className="grain pointer-events-none absolute inset-0" />
-        <div className="absolute -left-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-volt-400/15 blur-[100px]" />
-        <div className="absolute -bottom-48 right-0 h-[26rem] w-[26rem] rounded-full bg-pitch-500/25 blur-[110px]" />
-
-        {/* Dibujo de cancha en línea fina */}
-        <svg
-          className="pointer-events-none absolute -right-28 top-1/2 h-[600px] w-[600px] -translate-y-1/2 text-volt-300/[0.09]"
-          viewBox="0 0 200 200"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="0.8"
-        >
-          <rect x="10" y="20" width="180" height="160" rx="4" />
-          <line x1="100" y1="20" x2="100" y2="180" />
-          <circle cx="100" cy="100" r="26" />
-          <circle cx="100" cy="100" r="1.6" fill="currentColor" />
-          <rect x="10" y="62" width="28" height="76" />
-          <rect x="10" y="82" width="10" height="36" />
-          <rect x="162" y="62" width="28" height="76" />
-          <rect x="180" y="82" width="10" height="36" />
-        </svg>
+        <FondoCancha overlay="auth" mostrarEtiqueta />
+        <div className="pitch-lines absolute inset-0 opacity-40" />
 
         <div className="relative">
           <Logo />
@@ -65,10 +46,13 @@ export default function AuthLayout({ titulo, subtitulo, children }) {
 
       {/* Formulario */}
       <section className="flex flex-col">
-        <div className="relative overflow-hidden bg-pitch-950 px-6 py-5 lg:hidden">
-          <div className="pitch-lines absolute inset-0" />
+        <div className="relative overflow-hidden bg-pitch-950 px-6 pb-8 pt-5 lg:hidden">
+          <FondoCancha overlay="auth" />
           <div className="relative">
             <Logo />
+            <p className="mt-10 font-display text-3xl font-light leading-tight text-canvas">
+              Tu cancha, <span className="italic text-volt-400">a tu hora.</span>
+            </p>
           </div>
         </div>
         <div className="flex flex-1 items-center justify-center p-6 sm:p-12">

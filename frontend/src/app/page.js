@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowRightLeft, Ban, CalendarClock, Clock, Flag, MapPin, Plus, Trash2 } from 'lucide-react';
 import Protegido from '@/components/Protegido';
+import FondoCancha from '@/components/FondoCancha';
 import Modal from '@/components/Modal';
 import Aviso from '@/components/Aviso';
 import EstadoCancha from '@/components/EstadoCancha';
@@ -178,21 +179,24 @@ function Grilla() {
   return (
     <div className="animate-fade-up">
       {/* Encabezado + tarjeta destacada */}
-      <div className="mb-8 grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div>
-          <p className="eyebrow mb-2">Polideportivo Tecsup</p>
-          <h1 className="font-display text-4xl font-light leading-[1.05] text-ink sm:text-5xl">
+      <div className="relative mb-8 grid min-h-[230px] gap-5 overflow-hidden rounded-[28px] bg-pitch-950 p-6 shadow-[0_30px_60px_-30px_rgba(15,29,14,0.65)] sm:p-9 lg:grid-cols-[1fr_auto] lg:items-end">
+        <FondoCancha overlay="banner" mostrarEtiqueta={false} intervalo={8000} />
+        <div className="relative">
+          <p className="mb-3 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] text-volt-300/90">
+            <span className="h-px w-8 bg-volt-400/60" /> Polideportivo Tecsup
+          </p>
+          <h1 className="font-display text-4xl font-light leading-[1.05] text-canvas sm:text-5xl">
             {esEstudiante ? (
               <>
-                Hola, <span className="italic text-pitch-600">{usuario.nombre.split(' ')[0]}</span>
+                Hola, <span className="italic text-volt-400">{usuario.nombre.split(' ')[0]}</span>
               </>
             ) : (
               <>
-                Reservas <span className="italic text-pitch-600">del día</span>
+                Reservas <span className="italic text-volt-400">del día</span>
               </>
             )}
           </h1>
-          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-stone-500">
+          <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-canvas/70">
             <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> Turnos de 1 hora</span>
             <span className="inline-flex items-center gap-1.5"><CalendarClock className="h-3.5 w-3.5" /> Lun a sáb · 10:00 – 20:00</span>
             <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> 1 reserva por día</span>
@@ -202,7 +206,9 @@ function Grilla() {
         {esEstudiante && !usuario.bloqueado && (
           <div
             className={`relative overflow-hidden rounded-[20px] p-5 lg:min-w-80 ${
-              miReservaDelDia ? 'bg-pitch-950 text-canvas shadow-[0_20px_40px_-20px_rgba(15,29,14,0.7)]' : 'card'
+              miReservaDelDia
+                ? 'border border-white/15 bg-white/10 text-canvas shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md'
+                : 'card'
             }`}
           >
             {miReservaDelDia ? (
