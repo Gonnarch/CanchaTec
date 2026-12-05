@@ -31,12 +31,13 @@
 
   --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --animate-fade-up: fade-up 320ms var(--ease-snappy) both;
+  /* backwards: al terminar no deja transform, que rompería los position: fixed de los modales */
+  --animate-fade-up: fade-up 320ms var(--ease-snappy) backwards;
   --animate-pop: pop 240ms var(--ease-snappy) both;
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
+    to { opacity: 1; transform: none; }
   }
   @keyframes campana {
     0%, 100% { transform: rotate(0); }
