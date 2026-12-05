@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+
+/* ── Identidad CanchaTec: verde cancha + acento "volt" deportivo ── */
+@theme {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+
+  --color-pitch-50: #effaf4;
+  --color-pitch-100: #d8f2e3;
+  --color-pitch-200: #b2e3c8;
+  --color-pitch-500: #1f9d68;
+  --color-pitch-600: #168055;
+  --color-pitch-700: #106646;
+  --color-pitch-800: #0c4c35;
+  --color-pitch-900: #0a3a29;
+  --color-pitch-950: #05241a;
+
+  --color-volt-300: #dcfb8f;
+  --color-volt-400: #c8f560;
+  --color-volt-500: #b2e536;
+
+  --color-ink: #0d1713;
+  --color-canvas: #f4f6f2;
+
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-fade-up: fade-up 220ms var(--ease-snappy) both;
+  --animate-pop: pop 200ms var(--ease-snappy) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection {
+  background: var(--color-volt-400);
+  color: var(--color-ink);
+}
+
+/* ── Utilidades de componentes ── */
+@utility input {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_0_rgba(13,23,19,0.03)] outline-none transition duration-150 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch-500 focus:ring-4 focus:ring-pitch-100;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 ease-out select-none active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-none focus-visible:ring-4;
+}
+
+@utility btn-primary {
+  @apply btn bg-pitch-900 text-white shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_6px_16px_-6px_rgba(5,36,26,0.55)] hover:bg-pitch-800 focus-visible:ring-pitch-200;
+}
+
+@utility btn-volt {
+  @apply btn bg-volt-400 text-pitch-950 shadow-[0_6px_18px_-8px_rgba(150,200,40,0.9)] hover:bg-volt-300 focus-visible:ring-volt-300;
+}
+
+@utility btn-outline {
+  @apply btn border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-slate-200;
+}
+
+@utility btn-danger {
+  @apply btn bg-rose-600 text-white shadow-[0_6px_16px_-8px_rgba(225,29,72,0.7)] hover:bg-rose-700 focus-visible:ring-rose-200;
+}
+
+@utility card {
+  @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(13,23,19,0.04),0_8px_24px_-12px_rgba(13,23,19,0.08)];
+}
+
+@utility eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400;
+}
+
+/* Líneas de cancha decorativas */
+@utility pitch-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(100, 116, 139, 0.07) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
