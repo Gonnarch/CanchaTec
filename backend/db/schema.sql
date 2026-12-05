@@ -49,3 +49,18 @@ CREATE TABLE IF NOT EXISTS reportes (
   CONSTRAINT fk_rep_autor FOREIGN KEY (reportado_por) REFERENCES usuarios(id) ON DELETE CASCADE,
   CONSTRAINT fk_rep_revisor FOREIGN KEY (revisado_por) REFERENCES usuarios(id) ON DELETE SET NULL
 );
+
+-- Avisos para cada usuario (campanita). clave evita duplicar recordatorios automáticos
+CREATE TABLE IF NOT EXISTS notificaciones (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT NOT NULL,
+  tipo VARCHAR(30) NOT NULL,
+  titulo VARCHAR(120) NOT NULL,
+  mensaje VARCHAR(255) NOT NULL,
+  clave VARCHAR(60) NULL,
+  leida TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL,            -- en UTC
+  UNIQUE KEY uq_notif_clave (usuario_id, clave),
+  KEY idx_notif_usuario (usuario_id, id),
+  CONSTRAINT fk_notif_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+);

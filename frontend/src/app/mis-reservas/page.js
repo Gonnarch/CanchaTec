@@ -40,6 +40,8 @@ function MisReservas() {
 
   useEffect(() => {
     cargar();
+    window.addEventListener('canchatec:datos', cargar);
+    return () => window.removeEventListener('canchatec:datos', cargar);
   }, [cargar]);
 
   const proximas = reservas.filter((r) => r.editable);
@@ -77,12 +79,12 @@ function MisReservas() {
       <div className="mb-8 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
         <div>
           <p className="eyebrow mb-2">Tu actividad</p>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Mis reservas</h1>
+          <h1 className="font-display text-4xl font-light leading-[1.05] text-ink sm:text-5xl">Mis <span className="italic text-pitch-600">reservas</span></h1>
         </div>
         <div className="card flex items-center gap-4 px-5 py-4">
           <Strikes strikes={usuario.strikes} />
-          <span className="h-8 w-px bg-slate-200" />
-          <span className="max-w-[180px] text-xs leading-snug text-slate-500">Con 3 strikes quedas bloqueado 7 días</span>
+          <span className="h-8 w-px bg-line" />
+          <span className="max-w-[180px] text-xs leading-snug text-stone-500">Con 3 strikes quedas bloqueado 7 días</span>
         </div>
       </div>
 
@@ -99,8 +101,8 @@ function MisReservas() {
           <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-pitch-50 text-pitch-600">
             <CalendarX2 className="h-6 w-6" />
           </span>
-          <p className="font-display text-lg font-semibold text-ink">No tienes reservas próximas</p>
-          <p className="mt-1 text-sm text-slate-500">Elige un turno libre y asegura tu cancha.</p>
+          <p className="font-display text-xl font-normal text-ink">No tienes reservas próximas</p>
+          <p className="mt-1 text-sm text-stone-500">Elige un turno libre y asegura tu cancha.</p>
           <Link href="/" className="btn-volt mt-5">
             <Plus className="h-4 w-4" /> Reservar ahora
           </Link>
@@ -111,17 +113,17 @@ function MisReservas() {
         {proximas.map((r) => (
           <div key={r.id} className="card group flex overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-16px_rgba(13,23,19,0.25)]">
             {/* Talón tipo ticket */}
-            <div className="flex w-24 shrink-0 flex-col items-center justify-center border-r border-dashed border-slate-200 bg-pitch-950 px-3 py-4 text-white">
+            <div className="flex w-24 shrink-0 flex-col items-center justify-center border-r border-dashed border-line bg-pitch-950 px-3 py-4 text-canvas">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-volt-400">
                 {formatoDia(r.fecha, { weekday: 'short' })}
               </span>
-              <span className="font-display text-3xl font-bold leading-none">{formatoDia(r.fecha, { day: 'numeric' })}</span>
-              <span className="text-[11px] capitalize text-white/60">{formatoDia(r.fecha, { month: 'short' })}</span>
+              <span className="font-display text-4xl font-light leading-none">{formatoDia(r.fecha, { day: 'numeric' })}</span>
+              <span className="text-[11px] capitalize text-canvas/55">{formatoDia(r.fecha, { month: 'short' })}</span>
             </div>
             <div className="flex flex-1 flex-col justify-between gap-4 p-4">
               <div>
-                <div className="font-display text-base font-semibold text-ink">{r.cancha}</div>
-                <div className="mt-1 inline-flex items-center gap-1.5 text-sm text-slate-500">
+                <div className="font-display text-lg font-normal text-ink">{r.cancha}</div>
+                <div className="mt-1 inline-flex items-center gap-1.5 text-sm text-stone-500">
                   <Clock className="h-3.5 w-3.5" /> {rango(r.hora)}
                 </div>
               </div>
@@ -145,15 +147,15 @@ function MisReservas() {
       <h2 className="eyebrow mb-3 flex items-center gap-2">
         <History className="h-3.5 w-3.5" /> Historial
       </h2>
-      <div className="card divide-y divide-slate-100">
-        {pasadas.length === 0 && <p className="p-5 text-sm text-slate-500">Sin historial todavía.</p>}
+      <div className="card divide-y divide-line/70">
+        {pasadas.length === 0 && <p className="p-5 text-sm text-stone-500">Sin historial todavía.</p>}
         {pasadas.map((r) => (
           <div key={r.id} className="flex items-center justify-between gap-4 px-5 py-3.5 text-sm transition hover:bg-canvas/60">
             <span className="flex items-center gap-3">
-              <span className="h-2 w-2 rounded-full bg-slate-300" />
-              <span className="font-medium text-slate-700">{r.cancha}</span>
+              <span className="h-2 w-2 rounded-full bg-stone-300" />
+              <span className="font-medium text-stone-700">{r.cancha}</span>
             </span>
-            <span className="capitalize tabular-nums text-slate-500">
+            <span className="capitalize tabular-nums text-stone-500">
               {formatoDia(r.fecha)} · {rango(r.hora)}
             </span>
           </div>
@@ -164,7 +166,7 @@ function MisReservas() {
         <Modal titulo="Editar reserva" onClose={() => setEditando(null)}>
           <form onSubmit={guardar} className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-slate-700">Cancha</label>
+              <label className="mb-1.5 block text-sm font-medium text-stone-700">Cancha</label>
               <select className="input" value={editando.cancha_id} onChange={(e) => setEditando({ ...editando, cancha_id: e.target.value })}>
                 {canchas.map((c) => (
                   <option key={c.id} value={c.id} disabled={c.estado !== 'disponible'}>
@@ -174,7 +176,7 @@ function MisReservas() {
               </select>
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-slate-700">Día</label>
+              <label className="mb-1.5 block text-sm font-medium text-stone-700">Día</label>
               <select className="input capitalize" value={editando.fecha} onChange={(e) => setEditando({ ...editando, fecha: e.target.value })}>
                 {dias.map((d) => (
                   <option key={d} value={d}>
@@ -184,7 +186,7 @@ function MisReservas() {
               </select>
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-slate-700">Horario</label>
+              <label className="mb-1.5 block text-sm font-medium text-stone-700">Horario</label>
               <select className="input" value={editando.hora} onChange={(e) => setEditando({ ...editando, hora: e.target.value })}>
                 {HORAS.map((h) => (
                   <option key={h} value={h}>
@@ -205,7 +207,7 @@ function MisReservas() {
 
       {eliminando && (
         <Modal titulo="Eliminar reserva" onClose={() => setEliminando(null)}>
-          <p className="mb-6 text-sm leading-relaxed text-slate-600">
+          <p className="mb-6 text-sm leading-relaxed text-stone-600">
             ¿Seguro que quieres eliminar tu reserva en <b className="text-ink">{eliminando.cancha}</b> ({formatoDia(eliminando.fecha)},{' '}
             {rango(eliminando.hora)})? El turno quedará libre para otros.
           </p>

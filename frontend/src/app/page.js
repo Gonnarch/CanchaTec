@@ -46,6 +46,9 @@ function Grilla() {
 
   useEffect(() => {
     cargar();
+    // Recarga cuando llega un aviso que cambia canchas o reservas
+    window.addEventListener('canchatec:datos', cargar);
+    return () => window.removeEventListener('canchatec:datos', cargar);
   }, [cargar]);
 
   const miReservaDelDia = reservas.find((r) => r.mia);
@@ -94,15 +97,15 @@ function Grilla() {
       const puedeReportar = esEstudiante && !r.mia && (MODO_DEMO || (r.terminada && fecha === hoy));
       return (
         <div
-          className={`group flex h-full flex-col justify-between rounded-xl px-3 py-2 text-xs transition duration-150 ${
+          className={`group flex h-full flex-col justify-between rounded-[14px] px-3 py-2 text-xs transition duration-150 ${
             r.mia
-              ? 'bg-volt-400 text-pitch-950 shadow-[0_8px_20px_-10px_rgba(150,200,40,0.9)]'
-              : 'stripes border border-slate-200 bg-slate-50 text-slate-600'
+              ? 'bg-volt-400 text-pitch-950 shadow-[0_1px_0_rgba(255,255,255,0.45)_inset,0_10px_22px_-12px_rgba(120,150,40,0.9)]'
+              : 'stripes border border-line bg-stone-50/80 text-stone-600'
           }`}
         >
           <div className="min-w-0">
-            <div className="truncate font-semibold">{r.mia ? 'Tu reserva' : r.usuario}</div>
-            {r.codigo && !r.mia && <div className="truncate text-[11px] text-slate-400">{r.codigo}</div>}
+            <div className="truncate font-medium">{r.mia ? 'Tu reserva' : r.usuario}</div>
+            {r.codigo && !r.mia && <div className="truncate text-[11px] text-stone-400">{r.codigo}</div>}
           </div>
           <div className="flex gap-3">
             {r.mia && r.editable && (
@@ -137,8 +140,8 @@ function Grilla() {
     if (!futuro || !disponible || !esEstudiante || usuario.bloqueado) {
       return (
         <div
-          className={`grid h-full place-items-center rounded-xl text-[11px] font-medium ${
-            !disponible ? 'stripes bg-amber-50/40 text-amber-600/60' : 'text-slate-300'
+          className={`grid h-full place-items-center rounded-[14px] text-[11px] ${
+            !disponible ? 'stripes bg-amber-50/50 text-amber-700/50' : !futuro ? 'bg-stone-100/40 text-stone-300' : 'border border-dashed border-line/80 text-stone-300'
           }`}
         >
           {!disponible ? 'No disponible' : !futuro ? 'Pasado' : 'Libre'}
@@ -148,15 +151,15 @@ function Grilla() {
 
     const mover = miReservaDelDia && miReservaDelDia.editable;
     if (miReservaDelDia && !mover) {
-      return <div className="grid h-full place-items-center rounded-xl text-[11px] font-medium text-slate-300">Libre</div>;
+      return <div className="grid h-full place-items-center rounded-[14px] border border-dashed border-line/80 text-[11px] text-stone-300">Libre</div>;
     }
     return (
       <button
         onClick={() => setAccion({ tipo: mover ? 'mover' : 'reservar', cancha, hora })}
-        className={`group flex h-full w-full items-center justify-center gap-1.5 rounded-xl border text-xs font-semibold transition duration-150 active:scale-[0.97] ${
+        className={`group flex h-full w-full items-center justify-center gap-1.5 rounded-[14px] border text-xs font-medium transition duration-200 active:scale-[0.97] ${
           mover
-            ? 'border-dashed border-slate-200 bg-white text-slate-400 hover:border-pitch-500 hover:bg-pitch-50 hover:text-pitch-700'
-            : 'border-pitch-100 bg-pitch-50/60 text-pitch-700 hover:-translate-y-0.5 hover:border-pitch-500 hover:bg-pitch-50 hover:shadow-[0_8px_18px_-10px_rgba(22,128,85,0.6)]'
+            ? 'border-dashed border-line bg-white/60 text-stone-400 hover:border-pitch-500 hover:bg-pitch-50 hover:text-pitch-700'
+            : 'border-pitch-100 bg-pitch-50/70 text-pitch-700 hover:-translate-y-0.5 hover:border-pitch-900 hover:bg-pitch-900 hover:text-canvas hover:shadow-[0_12px_22px_-12px_rgba(15,29,14,0.7)]'
         }`}
       >
         {mover ? <ArrowRightLeft className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5 transition-transform group-hover:rotate-90" />}
@@ -175,13 +178,21 @@ function Grilla() {
   return (
     <div className="animate-fade-up">
       {/* Encabezado + tarjeta destacada */}
-      <div className="mb-6 grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div className="mb-8 grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <p className="eyebrow mb-2">Polideportivo Tecsup</p>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            {esEstudiante ? `Hola, ${usuario.nombre.split(' ')[0]}` : 'Reservas del día'}
+          <h1 className="font-display text-4xl font-light leading-[1.05] text-ink sm:text-5xl">
+            {esEstudiante ? (
+              <>
+                Hola, <span className="italic text-pitch-600">{usuario.nombre.split(' ')[0]}</span>
+              </>
+            ) : (
+              <>
+                Reservas <span className="italic text-pitch-600">del día</span>
+              </>
+            )}
           </h1>
-          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
+          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-stone-500">
             <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> Turnos de 1 hora</span>
             <span className="inline-flex items-center gap-1.5"><CalendarClock className="h-3.5 w-3.5" /> Lun a sáb · 10:00 – 20:00</span>
             <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> 1 reserva por día</span>
@@ -190,26 +201,27 @@ function Grilla() {
 
         {esEstudiante && !usuario.bloqueado && (
           <div
-            className={`relative overflow-hidden rounded-2xl p-5 lg:min-w-80 ${
-              miReservaDelDia ? 'bg-pitch-950 text-white' : 'border border-dashed border-pitch-200 bg-white'
+            className={`relative overflow-hidden rounded-[20px] p-5 lg:min-w-80 ${
+              miReservaDelDia ? 'bg-pitch-950 text-canvas shadow-[0_20px_40px_-20px_rgba(15,29,14,0.7)]' : 'card'
             }`}
           >
             {miReservaDelDia ? (
               <>
-                <div className="pitch-lines absolute inset-0 opacity-60" />
+                <div className="pitch-lines absolute inset-0" />
+                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-volt-400/20 blur-2xl" />
                 <div className="relative">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-volt-400">Tu turno · {fecha === hoy ? 'hoy' : formatoDia(fecha)}</p>
-                  <p className="mt-1 font-display text-2xl font-bold">{rango(miReservaDelDia.hora)}</p>
-                  <p className="text-sm text-white/60">{miReservaDelDia.cancha}</p>
+                  <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-volt-400">Tu turno · {fecha === hoy ? 'hoy' : formatoDia(fecha)}</p>
+                  <p className="mt-2 font-display text-3xl font-light tabular-nums">{rango(miReservaDelDia.hora)}</p>
+                  <p className="mt-0.5 text-sm text-canvas/55">{miReservaDelDia.cancha}</p>
                 </div>
               </>
             ) : (
               <>
                 <p className="eyebrow">{fecha === hoy ? 'Hoy' : formatoDia(fecha)}</p>
-                <p className="mt-1 font-display text-2xl font-bold text-ink">
-                  {libres} <span className="text-base font-medium text-slate-500">turnos libres</span>
+                <p className="mt-2 font-display text-4xl font-light tabular-nums text-ink">
+                  {libres} <span className="font-sans text-sm font-normal text-stone-500">turnos libres</span>
                 </p>
-                <p className="text-sm text-slate-500">Elige uno en la grilla para reservar.</p>
+                <p className="text-sm text-stone-500">Elige uno en la grilla para reservar.</p>
               </>
             )}
           </div>
@@ -228,24 +240,24 @@ function Grilla() {
       </Aviso>
 
       {/* Selector de día */}
-      <div className="-mx-4 mb-5 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 [scrollbar-width:none]">
+      <div className="-mx-4 mb-6 flex snap-x gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 [scrollbar-width:none]">
         {dias.map((d) => {
           const activo = d === fecha;
           return (
             <button
               key={d}
               onClick={() => setFecha(d)}
-              className={`min-w-[76px] snap-start rounded-2xl border px-3 py-2.5 text-center capitalize transition duration-150 active:scale-95 ${
+              className={`min-w-[78px] snap-start rounded-2xl border px-3 py-3 text-center capitalize transition duration-200 active:scale-95 ${
                 activo
-                  ? 'border-pitch-950 bg-pitch-950 text-white shadow-[0_10px_24px_-12px_rgba(5,36,26,0.8)]'
-                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                  ? 'border-pitch-950 bg-pitch-950 text-canvas shadow-[0_14px_28px_-14px_rgba(15,29,14,0.8)]'
+                  : 'border-line bg-white/70 text-stone-600 hover:-translate-y-0.5 hover:border-stone-300 hover:bg-white'
               }`}
             >
-              <div className={`text-[11px] font-medium ${activo ? 'text-volt-400' : 'text-slate-400'}`}>
+              <div className={`text-[11px] font-medium ${activo ? 'text-volt-400' : 'text-stone-400'}`}>
                 {d === hoy ? 'Hoy' : formatoDia(d, { weekday: 'short' })}
               </div>
-              <div className="font-display text-lg font-bold leading-tight">{formatoDia(d, { day: 'numeric' })}</div>
-              <div className={`text-[11px] ${activo ? 'text-white/60' : 'text-slate-400'}`}>{formatoDia(d, { month: 'short' })}</div>
+              <div className="my-0.5 font-display text-2xl font-normal leading-tight">{formatoDia(d, { day: 'numeric' })}</div>
+              <div className={`text-[11px] ${activo ? 'text-canvas/55' : 'text-stone-400'}`}>{formatoDia(d, { month: 'short' })}</div>
             </button>
           );
         })}
@@ -256,7 +268,7 @@ function Grilla() {
         .filter((c) => c.estado !== 'disponible')
         .map((c) => (
           <Aviso key={c.id} tipo="warn">
-            <b>{c.nombre}</b> está en {c.estado}
+            <b>{c.nombre}</b> {c.estado === 'mantenimiento' ? 'está en mantenimiento' : 'está inhabilitada'}
             {c.aviso ? `: ${c.aviso}` : ''}. No se puede reservar por ahora.
           </Aviso>
         ))}
@@ -265,17 +277,17 @@ function Grilla() {
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
           <div
-            className="grid min-w-[620px] gap-x-2 gap-y-2 p-3 sm:p-4"
+            className="grid min-w-[620px] gap-x-2.5 gap-y-2 p-3 sm:p-5"
             style={{ gridTemplateColumns: `76px repeat(${canchas.length}, minmax(160px, 1fr))` }}
           >
-            <div className="sticky left-0 z-10 bg-white" />
+            <div className="sticky left-0 z-10" />
             {canchas.map((c) => (
-              <div key={c.id} className="rounded-xl bg-canvas px-3 py-3">
+              <div key={c.id} className="rounded-2xl border border-line/70 bg-canvas/70 px-3.5 py-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="truncate font-display text-sm font-semibold text-ink">{c.nombre}</span>
+                  <span className="truncate font-display text-[15px] font-medium text-ink">{c.nombre}</span>
                   <span
-                    className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                      c.tipo === 'losa' ? 'bg-sky-100 text-sky-700' : 'bg-pitch-100 text-pitch-700'
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] ${
+                      c.tipo === 'losa' ? 'bg-stone-200/70 text-stone-600' : 'bg-pitch-100 text-pitch-700'
                     }`}
                   >
                     {c.tipo === 'losa' ? 'Losa' : 'Grass'}
@@ -291,19 +303,19 @@ function Grilla() {
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-100 bg-canvas/60 px-4 py-3 text-[11px] text-slate-500">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line/70 bg-canvas/50 px-5 py-3.5 text-[11px] text-stone-500">
           <Leyenda clase="border border-pitch-100 bg-pitch-50" texto="Libre" />
           <Leyenda clase="bg-volt-400" texto="Tu reserva" />
-          <Leyenda clase="stripes border border-slate-200 bg-slate-50" texto="Ocupado" />
+          <Leyenda clase="stripes border border-line bg-stone-50" texto="Ocupado" />
           <Leyenda clase="stripes bg-amber-50" texto="Cancha no disponible" />
         </div>
       </div>
 
       {accion && (
         <Modal titulo={textos[accion.tipo]} onClose={() => setAccion(null)}>
-          <div className="mb-5 rounded-xl bg-canvas p-4">
-            <div className="font-display text-lg font-semibold text-ink">{accion.cancha.nombre}</div>
-            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">
+          <div className="mb-5 rounded-2xl border border-line/70 bg-white p-4">
+            <div className="font-display text-xl font-normal text-ink">{accion.cancha.nombre}</div>
+            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-stone-500">
               <span className="inline-flex items-center gap-1.5 capitalize">
                 <CalendarClock className="h-3.5 w-3.5" />
                 {formatoDia(fecha, { weekday: 'long', day: 'numeric', month: 'long' })}
@@ -314,13 +326,13 @@ function Grilla() {
               </span>
             </div>
             {accion.tipo === 'reportar' && (
-              <p className="mt-3 border-t border-slate-200 pt-3 text-sm text-slate-600">
+              <p className="mt-3 border-t border-line pt-3 text-sm text-stone-600">
                 Reservado por <b className="text-ink">{accion.reserva.usuario}</b>
               </p>
             )}
           </div>
           {accion.tipo === 'mover' && (
-            <p className="mb-5 flex items-start gap-2 text-sm text-slate-500">
+            <p className="mb-5 flex items-start gap-2 text-sm text-stone-500">
               <ArrowRightLeft className="mt-0.5 h-4 w-4 shrink-0 text-pitch-600" />
               Tu reserva actual ({rango(miReservaDelDia.hora)} en {miReservaDelDia.cancha}) se cambiará a este turno.
             </p>
@@ -354,7 +366,7 @@ function Grilla() {
 function Leyenda({ clase, texto }) {
   return (
     <span className="inline-flex items-center gap-1.5">
-      <span className={`h-3 w-3 rounded ${clase}`} />
+      <span className={`h-3 w-3 rounded-[4px] ${clase}`} />
       {texto}
     </span>
   );
@@ -363,9 +375,9 @@ function Leyenda({ clase, texto }) {
 function FilaHora({ hora, canchas, renderCelda }) {
   return (
     <>
-      <div className="sticky left-0 z-10 flex flex-col justify-center bg-white pr-1">
-        <span className="font-display text-sm font-semibold tabular-nums text-ink">{hora}:00</span>
-        <span className="text-[11px] tabular-nums text-slate-400">a {hora + 1}:00</span>
+      <div className="sticky left-0 z-10 flex flex-col justify-center bg-white/90 pr-1 backdrop-blur-sm">
+        <span className="font-display text-base font-normal tabular-nums text-ink">{hora}:00</span>
+        <span className="text-[11px] tabular-nums text-stone-400">a {hora + 1}:00</span>
       </div>
       {canchas.map((c) => (
         <div key={c.id} className="h-[68px]">

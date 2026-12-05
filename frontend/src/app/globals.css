@@ -1,40 +1,53 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
-@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
 
-/* ── Identidad CanchaTec: verde cancha + acento "volt" deportivo ── */
+/* ── Identidad CanchaTec: verde cancha profundo + palta ──
+   Fondo crema cálido, serif para titulares y acentos palta sobrios. */
 @theme {
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
 
-  --color-pitch-50: #effaf4;
-  --color-pitch-100: #d8f2e3;
-  --color-pitch-200: #b2e3c8;
-  --color-pitch-500: #1f9d68;
-  --color-pitch-600: #168055;
-  --color-pitch-700: #106646;
-  --color-pitch-800: #0c4c35;
-  --color-pitch-900: #0a3a29;
-  --color-pitch-950: #05241a;
+  /* Verde cancha (piel de palta) */
+  --color-pitch-50: #f1f5ec;
+  --color-pitch-100: #e1ead6;
+  --color-pitch-200: #c6d6b2;
+  --color-pitch-500: #4f7a3a;
+  --color-pitch-600: #3d6530;
+  --color-pitch-700: #2f5026;
+  --color-pitch-800: #223c1d;
+  --color-pitch-900: #182d16;
+  --color-pitch-950: #0f1d0e;
 
-  --color-volt-300: #dcfb8f;
-  --color-volt-400: #c8f560;
-  --color-volt-500: #b2e536;
+  /* Palta (pulpa): acento principal */
+  --color-volt-300: #dde9a6;
+  --color-volt-400: #c5d97a;
+  --color-volt-500: #a9c158;
 
-  --color-ink: #0d1713;
-  --color-canvas: #f4f6f2;
+  --color-ink: #161c14;
+  --color-canvas: #f6f4ec;
+  --color-line: #e6e2d4;
 
   --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --animate-fade-up: fade-up 220ms var(--ease-snappy) both;
-  --animate-pop: pop 200ms var(--ease-snappy) both;
+  --animate-fade-up: fade-up 320ms var(--ease-snappy) both;
+  --animate-pop: pop 240ms var(--ease-snappy) both;
 
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(6px); }
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
+  @keyframes campana {
+    0%, 100% { transform: rotate(0); }
+    15% { transform: rotate(14deg); }
+    30% { transform: rotate(-12deg); }
+    45% { transform: rotate(8deg); }
+    60% { transform: rotate(-5deg); }
+    75% { transform: rotate(2deg); }
+  }
   @keyframes pop {
-    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 }
@@ -43,59 +56,75 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "cv11", "ss01";
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(1200px 500px at 85% -10%, rgba(197, 217, 122, 0.18), transparent 60%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  letter-spacing: -0.02em;
 }
 
 ::selection {
-  background: var(--color-volt-400);
+  background: var(--color-volt-300);
   color: var(--color-ink);
 }
 
 /* ── Utilidades de componentes ── */
 @utility input {
-  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_0_rgba(13,23,19,0.03)] outline-none transition duration-150 placeholder:text-slate-400 hover:border-slate-300 focus:border-pitch-500 focus:ring-4 focus:ring-pitch-100;
+  @apply w-full rounded-xl border border-line bg-white/80 px-3.5 py-2.5 text-sm text-ink outline-none transition duration-200 placeholder:text-stone-400 hover:border-stone-300 focus:border-pitch-500 focus:bg-white focus:ring-4 focus:ring-pitch-100;
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 ease-out select-none active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-none focus-visible:ring-4;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium tracking-[0.005em] transition duration-200 ease-out select-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-none focus-visible:ring-4;
 }
 
 @utility btn-primary {
-  @apply btn bg-pitch-900 text-white shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_6px_16px_-6px_rgba(5,36,26,0.55)] hover:bg-pitch-800 focus-visible:ring-pitch-200;
+  @apply btn bg-pitch-900 text-canvas shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_8px_20px_-10px_rgba(15,29,14,0.6)] hover:bg-pitch-800 focus-visible:ring-pitch-200;
 }
 
 @utility btn-volt {
-  @apply btn bg-volt-400 text-pitch-950 shadow-[0_6px_18px_-8px_rgba(150,200,40,0.9)] hover:bg-volt-300 focus-visible:ring-volt-300;
+  @apply btn bg-volt-400 text-pitch-950 shadow-[0_1px_0_rgba(255,255,255,0.4)_inset,0_8px_20px_-10px_rgba(120,150,40,0.7)] hover:bg-volt-300 focus-visible:ring-volt-300;
 }
 
 @utility btn-outline {
-  @apply btn border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-slate-200;
+  @apply btn border border-line bg-white/70 text-stone-700 hover:border-stone-300 hover:bg-white focus-visible:ring-stone-200;
 }
 
 @utility btn-danger {
-  @apply btn bg-rose-600 text-white shadow-[0_6px_16px_-8px_rgba(225,29,72,0.7)] hover:bg-rose-700 focus-visible:ring-rose-200;
+  @apply btn bg-rose-700 text-white shadow-[0_8px_20px_-10px_rgba(190,18,60,0.6)] hover:bg-rose-800 focus-visible:ring-rose-200;
 }
 
 @utility card {
-  @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(13,23,19,0.04),0_8px_24px_-12px_rgba(13,23,19,0.08)];
+  @apply rounded-[20px] border border-line/80 bg-white/85 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_1px_2px_rgba(22,28,20,0.03),0_12px_32px_-18px_rgba(22,28,20,0.12)] backdrop-blur-sm;
 }
 
 @utility eyebrow {
-  @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400;
+  @apply text-[11px] font-medium uppercase tracking-[0.2em] text-stone-400;
 }
 
 /* Líneas de cancha decorativas */
 @utility pitch-lines {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(rgba(221, 233, 166, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(221, 233, 166, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Grano sutil para superficies oscuras */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  mix-blend-mode: overlay;
 }
 
 @utility stripes {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(100, 116, 139, 0.07) 0 6px,
-    transparent 6px 12px
+    rgba(120, 113, 92, 0.07) 0 5px,
+    transparent 5px 11px
   );
 }
 

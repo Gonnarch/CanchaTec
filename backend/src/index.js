@@ -32,6 +32,7 @@ app.use('/api/reservas', require('./routes/reservas'));
 app.use('/api/reportes', require('./routes/reportes'));
 app.use('/api/usuarios', require('./routes/usuarios'));
 app.use('/api/stats', require('./routes/stats'));
+app.use('/api/notificaciones', require('./routes/notificaciones'));
 
 app.use((req, res) => res.status(404).json({ error: 'Ruta no encontrada' }));
 

@@ -2,6 +2,7 @@ const router = require('express').Router();
 const db = require('../config/db');
 const { requireAuth, requireRol } = require('../middleware/auth');
 const { formatearUsuario } = require('../utils/bloqueo');
+const { notificar } = require('../utils/notificar');
 
 router.use(requireAuth, requireRol('encargado'));
 
@@ -26,6 +27,11 @@ router.patch('/:id/desbloquear', async (req, res) => {
     [req.params.id]
   );
   if (!r.affectedRows) return res.status(404).json({ error: 'Estudiante no encontrado' });
+  await notificar(db, Number(req.params.id), {
+    tipo: 'desbloqueo',
+    titulo: 'Tus strikes se reiniciaron',
+    mensaje: 'El encargado reinició tus strikes. Ya puedes reservar con normalidad.',
+  });
   res.json({ ok: true });
 });
 
