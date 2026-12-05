@@ -5,6 +5,8 @@ const base = {
   connectionLimit: 10,
   dateStrings: true, // fechas como 'YYYY-MM-DD' para evitar líos de zona horaria
   multipleStatements: false,
+  // MySQL 8/9 (Railway) usa caching_sha2_password: sin SSL hay que pedir la llave pública
+  allowPublicKeyRetrieval: true,
 };
 
 const pool = process.env.DATABASE_URL
