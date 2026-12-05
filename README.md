@@ -103,6 +103,9 @@ npm run dev               # http://localhost:3000
 | GET | `/api/usuarios` | encargado |
 | PATCH | `/api/usuarios/:id/desbloquear` | encargado |
 | GET | `/api/stats` | encargado |
+| GET | `/api/notificaciones` | logueado |
+| PATCH | `/api/notificaciones/leer-todas` | logueado |
+| PATCH | `/api/notificaciones/:id/leer` | logueado |
 
 ## Seguridad aplicada
 - Contraseñas con **bcrypt**, sesiones con **JWT** enviado en `Authorization: Bearer`.

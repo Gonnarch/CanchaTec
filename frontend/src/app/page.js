@@ -236,9 +236,12 @@ function Grilla() {
 
       {usuario.bloqueado && (
         <Aviso tipo="error">
-          Tienes 3 strikes y estás bloqueado hasta el{' '}
-          {new Date(usuario.bloqueadoHasta).toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' })}. Puedes ver las
-          reservas pero no reservar.
+          Tienes 3 strikes: puedes ver las reservas, pero no reservar hasta el{' '}
+          {new Date(usuario.bloqueadoHasta).toLocaleString('es-PE', {
+            timeZone: 'America/Lima',
+            dateStyle: 'medium',
+            timeStyle: 'short',
+          })}
         </Aviso>
       )}
       <Aviso tipo={msg.tipo} onClose={() => setMsg({ tipo: '', texto: '' })}>
